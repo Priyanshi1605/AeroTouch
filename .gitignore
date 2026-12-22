@@ -7,3 +7,7 @@ Thumbs.db
 *.log
 coverage/
 .vscode/
+*.db
+data/raw/
+.venv/
+__pycache__/
