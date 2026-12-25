@@ -18,3 +18,7 @@ export const SWIPE_CONFIG = {
   minDistance: 0.25, // fraction of the frame width
   flatness: 2,       // sideways must be 2x the up/down movement
 };
+
+export const SMOOTHING_CONFIG = {
+  stableFrames: 3, // higher = steadier but slower to react
+};
