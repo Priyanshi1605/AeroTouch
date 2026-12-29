@@ -11,3 +11,6 @@ coverage/
 data/raw/
 .venv/
 __pycache__/
+SECURITY.md
+docs/decisions.md
+docs/devlog.md

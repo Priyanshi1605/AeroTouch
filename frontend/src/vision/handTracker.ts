@@ -26,4 +26,11 @@ export function detectHands(video: HTMLVideoElement): HandLandmarkerResult | nul
   return handLandmarker.detectForVideo(video, performance.now());
 }
 
+function loop() {
+  const result = handLandmarker.detectForVideo(video, performance.now());
+
+  // <-- paste the "const lm = ..." block here
+
+  requestAnimationFrame(loop);
+}
 
