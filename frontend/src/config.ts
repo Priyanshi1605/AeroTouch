@@ -1,3 +1,4 @@
+
 export const CONFIG = {
   // A finger counts as extended when its tip is this many times farther
   // from the reference point than its middle joint. Starting guess: tune it.
@@ -22,3 +23,16 @@ export const SWIPE_CONFIG = {
 export const SMOOTHING_CONFIG = {
   stableFrames: 3, // higher = steadier but slower to react
 };
+
+
+export const SAFETY_CONFIG = {
+  engageHoldMs: 1000,
+  actionHoldMs: 300,
+  cooldownMs: 700,
+  handLostMs: 2000,
+  confirmWindowMs: 3000,
+  idleLockMs: 60000,
+  minConfidence: 0.6,
+};
+
+export const ZONE_CONFIG = { x: 0.2, y: 0.15, w: 0.6, h: 0.7 };
