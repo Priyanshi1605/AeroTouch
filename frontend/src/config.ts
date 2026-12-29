@@ -36,3 +36,9 @@ export const SAFETY_CONFIG = {
 };
 
 export const ZONE_CONFIG = { x: 0.2, y: 0.15, w: 0.6, h: 0.7 };
+
+export const MOTION_CONFIG = {
+  stillSpeed: 1.5, // palm sizes per second; faster than this means the palm is moving
+};
+
+

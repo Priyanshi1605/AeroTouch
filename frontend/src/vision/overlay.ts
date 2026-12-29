@@ -1,5 +1,6 @@
 import type { NormalizedLandmark } from "@mediapipe/tasks-vision";
 import { HandLandmarker } from "@mediapipe/tasks-vision";
+import { ZONE_CONFIG } from "../config";
 
 export function drawHand(
   canvas: HTMLCanvasElement,
@@ -33,12 +34,26 @@ export function drawHand(
 export function drawZone(canvas: HTMLCanvasElement): void {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
-  const w = canvas.width * 0.6;
-  const h = canvas.height * 0.7;
+  const { x, y, w, h } = ZONE_CONFIG;
   ctx.strokeStyle = "rgba(255,255,255,0.6)";
   ctx.setLineDash([10, 8]);
   ctx.lineWidth = 2;
-  ctx.strokeRect((canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+  // 1 - x - w mirrors the box to match the picture
+  ctx.strokeRect((1 - x - w) * canvas.width, y * canvas.height, w * canvas.width, h * canvas.height);
   ctx.setLineDash([]);
 }
 
+export function drawRing(
+  canvas: HTMLCanvasElement,
+  point: NormalizedLandmark,
+  progress: number
+): void {
+  const ctx = canvas.getContext("2d");
+  if (!ctx || progress <= 0) return;
+  const start = -Math.PI / 2;
+  ctx.strokeStyle = "#ffb300";
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.arc((1 - point.x) * canvas.width, point.y * canvas.height, 40, start, start + progress * Math.PI * 2);
+  ctx.stroke();
+}
