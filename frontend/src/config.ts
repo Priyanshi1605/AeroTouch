@@ -6,8 +6,8 @@ export const CONFIG = {
 };
 
 export const GESTURE_CONFIG = {
-  pinchThreshold: 0.25,
-  pinchMinReach: 1.2,
+   pinchThreshold: 0.35,
+   pinchMinReach: 1.0,
   thumbVertical: 0.5,
   minHandConfidence: 0.6,
 };
@@ -39,6 +39,7 @@ export const ZONE_CONFIG = { x: 0.2, y: 0.15, w: 0.6, h: 0.7 };
 
 export const MOTION_CONFIG = {
   stillSpeed: 1.5, // palm sizes per second; faster than this means the palm is moving
+  deadZone: 0.06, // how far the hand must move, as a fraction of the frame
+  panStep: 40, // pixels the image moves per pan
 };
-
 
